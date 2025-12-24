@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${projectDTO.id != null ? '編輯專案' : '新增專案'} + ' - 管理後台'">專案表單 - 管理後台</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+    <!-- 導航列 -->
+    <nav class="navbar">
+        <div class="container">
+            <a th:href="@{/}" class="logo">我的作品集</a>
+            <ul class="nav-menu">
+                <li><a th:href="@{/}">返回前台</a></li>
+                <li><a th:href="@{/admin}">管理後台</a></li>
+                <li><a th:href="@{/admin/projects}">專案管理</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 專案表單 -->
+    <section class="admin-section">
+        <div class="container">
+            <h1 th:text="${projectDTO.id != null ? '編輯專案' : '新增專案'}">專案表單</h1>
+            
+            <form th:action="@{/admin/projects/save}" th:object="${projectDTO}" method="post" class="admin-form">
+                <input type="hidden" th:field="*{id}">
+                
+                <div class="form-group">
+                    <label for="title">專案標題 *</label>
+                    <input type="text" id="title" th:field="*{title}" required maxlength="100" placeholder="請輸入專案標題">
+                    <span th:if="${#fields.hasErrors('title')}" th:errors="*{title}" class="error-message"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="description">專案描述 *</label>
+                    <textarea id="description" th:field="*{description}" rows="3" required maxlength="500" placeholder="請輸入專案簡短描述"></textarea>
+                    <span th:if="${#fields.hasErrors('description')}" th:errors="*{description}" class="error-message"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="detailContent">詳細內容</label>
+                    <textarea id="detailContent" th:field="*{detailContent}" rows="8" placeholder="請輸入專案詳細內容（可選）"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="technologies">使用技術</label>
+                    <input type="text" id="technologies" th:field="*{technologies}" maxlength="200" placeholder="例如：Java,Spring Boot,MySQL（以逗號分隔）">
+                    <span th:if="${#fields.hasErrors('technologies')}" th:errors="*{technologies}" class="error-message"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="projectUrl">專案網址</label>
+                    <input type="url" id="projectUrl" th:field="*{projectUrl}" maxlength="500" placeholder="https://example.com">
+                    <span th:if="${#fields.hasErrors('projectUrl')}" th:errors="*{projectUrl}" class="error-message"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="githubUrl">GitHub 網址</label>
+                    <input type="url" id="githubUrl" th:field="*{githubUrl}" maxlength="500" placeholder="https://github.com/username/repo">
+                    <span th:if="${#fields.hasErrors('githubUrl')}" th:errors="*{githubUrl}" class="error-message"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="imageUrl">圖片網址</label>
+                    <input type="url" id="imageUrl" th:field="*{imageUrl}" maxlength="500" placeholder="https://example.com/image.jpg">
+                    <span th:if="${#fields.hasErrors('imageUrl')}" th:errors="*{imageUrl}" class="error-message"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="displayOrder">顯示順序</label>
+                    <input type="number" id="displayOrder" th:field="*{displayOrder}" min="0" placeholder="0">
+                </div>
+                
+                <div class="form-group checkbox-group">
+                    <label>
+                        <input type="checkbox" th:field="*{featured}">
+                        設為精選專案（顯示在首頁）
+                    </label>
+                </div>
+                
+                <div class="form-group checkbox-group">
+                    <label>
+                        <input type="checkbox" th:field="*{published}">
+                        發布此專案
+                    </label>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">儲存</button>
+                    <a th:href="@{/admin/projects}" class="btn btn-secondary">取消</a>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- 頁尾 -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 我的作品集. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script th:src="@{/js/main.js}"></script>
+</body>
+</html>

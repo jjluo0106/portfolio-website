@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  # Spring Boot 應用程式
+  app:
+    build: .
+    container_name: portfolio-app
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+      - SPRING_DATASOURCE_URL=jdbc:mysql://db:3306/portfolio?useSSL=false&serverTimezone=Asia/Taipei&characterEncoding=UTF-8
+      - SPRING_DATASOURCE_USERNAME=portfolio_user
+      - SPRING_DATASOURCE_PASSWORD=portfolio_pass
+    depends_on:
+      - db
+    restart: unless-stopped
+    networks:
+      - portfolio-network
+
+  # MySQL 資料庫
+  db:
+    image: mysql:8.0
+    container_name: portfolio-db
+    environment:
+      - MYSQL_ROOT_PASSWORD=root_password
+      - MYSQL_DATABASE=portfolio
+      - MYSQL_USER=portfolio_user
+      - MYSQL_PASSWORD=portfolio_pass
+    volumes:
+      - mysql-data:/var/lib/mysql
+    ports:
+      - "3306:3306"
+    restart: unless-stopped
+    networks:
+      - portfolio-network
+
+volumes:
+  mysql-data:
+
+networks:
+  portfolio-network:
+    driver: bridge

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理後台 - 作品網站</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+    <!-- 導航列 -->
+    <nav class="navbar">
+        <div class="container">
+            <a th:href="@{/}" class="logo">我的作品集</a>
+            <ul class="nav-menu">
+                <li><a th:href="@{/}">返回前台</a></li>
+                <li><a th:href="@{/admin}" class="active">管理後台</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 管理後台內容 -->
+    <section class="admin-section">
+        <div class="container">
+            <h1>管理後台</h1>
+            
+            <div class="admin-dashboard">
+                <div class="dashboard-card">
+                    <h2>專案管理</h2>
+                    <p>管理您的作品專案，新增、編輯或刪除專案。</p>
+                    <a th:href="@{/admin/projects}" class="btn btn-primary">管理專案</a>
+                </div>
+                
+                <div class="dashboard-card">
+                    <h2>留言管理</h2>
+                    <p>審核和管理訪客留言。</p>
+                    <p th:if="${pendingCommentsCount > 0}" class="badge-warning">
+                        有 <strong th:text="${pendingCommentsCount}">0</strong> 則待審核留言
+                    </p>
+                    <a th:href="@{/admin/comments}" class="btn btn-primary">管理留言</a>
+                </div>
+                
+                <div class="dashboard-card">
+                    <h2>資料庫管理</h2>
+                    <p>訪問 H2 資料庫控制台（僅開發環境）。</p>
+                    <a href="/h2-console" target="_blank" class="btn btn-secondary">開啟 H2 Console</a>
+                </div>
+            </div>
+            
+            <div class="admin-info">
+                <h2>快速指南</h2>
+                <ul>
+                    <li>在「專案管理」中新增您的作品專案</li>
+                    <li>設定專案為「精選」以顯示在首頁</li>
+                    <li>在「留言管理」中審核訪客留言</li>
+                    <li>使用 H2 Console 直接查看資料庫內容（開發環境）</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 頁尾 -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 我的作品集. All rights reserved.</p>
+            <p>使用 Spring Boot + Thymeleaf 建立</p>
+        </div>
+    </footer>
+
+    <script th:src="@{/js/main.js}"></script>
+</body>
+</html>

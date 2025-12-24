@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>聯絡我 - 作品網站</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <!-- 導航列 -->
+    <nav class="navbar">
+        <div class="container">
+            <a th:href="@{/}" class="logo">我的作品集</a>
+            <ul class="nav-menu">
+                <li><a th:href="@{/}">首頁</a></li>
+                <li><a th:href="@{/projects}">作品</a></li>
+                <li><a th:href="@{/about}">關於</a></li>
+                <li><a th:href="@{/contact}" class="active">聯絡</a></li>
+                <li><a th:href="@{/admin}" class="admin-link">管理</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 聯絡內容 -->
+    <section class="contact-section">
+        <div class="container">
+            <h1>聯絡我</h1>
+            <p class="subtitle">有任何問題或合作機會，歡迎與我聯繫！</p>
+            
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h2>聯絡資訊</h2>
+                    <div class="contact-item">
+                        <h3>Email</h3>
+                        <p><a href="mailto:your.email@example.com">your.email@example.com</a></p>
+                    </div>
+                    <div class="contact-item">
+                        <h3>GitHub</h3>
+                        <p><a href="https://github.com/yourusername" target="_blank">github.com/yourusername</a></p>
+                    </div>
+                    <div class="contact-item">
+                        <h3>LinkedIn</h3>
+                        <p><a href="https://linkedin.com/in/yourusername" target="_blank">linkedin.com/in/yourusername</a></p>
+                    </div>
+                </div>
+                
+                <div class="contact-form-wrapper">
+                    <h2>發送訊息</h2>
+                    <form th:action="@{/comments}" method="post" class="contact-form">
+                        <div class="form-group">
+                            <label for="name">姓名 *</label>
+                            <input type="text" id="name" name="name" required maxlength="50" placeholder="請輸入您的姓名">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" required maxlength="100" placeholder="請輸入您的 Email">
+                        </div>
+                        <div class="form-group">
+                            <label for="content">訊息內容 *</label>
+                            <textarea id="content" name="content" rows="8" required maxlength="1000" placeholder="請輸入您的訊息內容"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">發送訊息</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 頁尾 -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 我的作品集. All rights reserved.</p>
+            <p>使用 Spring Boot + Thymeleaf 建立</p>
+        </div>
+    </footer>
+
+    <script th:src="@{/js/main.js}"></script>
+</body>
+</html>

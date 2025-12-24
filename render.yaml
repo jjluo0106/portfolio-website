@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: portfolio-website
+    env: java
+    buildCommand: mvn clean package -DskipTests
+    startCommand: java -jar target/portfolio-website-1.0.0.jar
+    envVars:
+      - key: JAVA_TOOL_OPTIONS
+        value: -Xmx512m
+      - key: PORT
+        value: 8080
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod

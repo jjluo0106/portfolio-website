@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>專案管理 - 管理後台</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+    <!-- 導航列 -->
+    <nav class="navbar">
+        <div class="container">
+            <a th:href="@{/}" class="logo">我的作品集</a>
+            <ul class="nav-menu">
+                <li><a th:href="@{/}">返回前台</a></li>
+                <li><a th:href="@{/admin}">管理後台</a></li>
+                <li><a th:href="@{/admin/projects}" class="active">專案管理</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 專案管理內容 -->
+    <section class="admin-section">
+        <div class="container">
+            <div class="admin-header">
+                <h1>專案管理</h1>
+                <a th:href="@{/admin/projects/new}" class="btn btn-primary">新增專案</a>
+            </div>
+            
+            <div th:if="${projects != null and !projects.isEmpty()}" class="admin-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>標題</th>
+                            <th>技術棧</th>
+                            <th>精選</th>
+                            <th>發布</th>
+                            <th>順序</th>
+                            <th>建立時間</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="project : ${projects}">
+                            <td th:text="${project.id}">1</td>
+                            <td th:text="${project.title}">專案標題</td>
+                            <td th:text="${project.technologies}">技術棧</td>
+                            <td>
+                                <span th:if="${project.featured}" class="badge badge-success">是</span>
+                                <span th:unless="${project.featured}" class="badge badge-secondary">否</span>
+                            </td>
+                            <td>
+                                <span th:if="${project.published}" class="badge badge-success">已發布</span>
+                                <span th:unless="${project.published}" class="badge badge-warning">未發布</span>
+                            </td>
+                            <td th:text="${project.displayOrder}">0</td>
+                            <td th:text="${#temporals.format(project.createdAt, 'yyyy-MM-dd')}">日期</td>
+                            <td class="action-buttons">
+                                <a th:href="@{/admin/projects/edit/{id}(id=${project.id})}" class="btn btn-small">編輯</a>
+                                <form th:action="@{/admin/projects/delete/{id}(id=${project.id})}" method="post" style="display: inline;">
+                                    <button type="submit" class="btn btn-small btn-danger" onclick="return confirm('確定要刪除此專案嗎？')">刪除</button>
+                                </form>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div th:if="${projects == null or projects.isEmpty()}" class="empty-state">
+                <p>目前沒有專案，<a th:href="@{/admin/projects/new}">立即新增</a>第一個專案。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 頁尾 -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 我的作品集. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script th:src="@{/js/main.js}"></script>
+</body>
+</html>

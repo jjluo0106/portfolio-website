@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>關於我 - 作品網站</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <!-- 導航列 -->
+    <nav class="navbar">
+        <div class="container">
+            <a th:href="@{/}" class="logo">我的作品集</a>
+            <ul class="nav-menu">
+                <li><a th:href="@{/}">首頁</a></li>
+                <li><a th:href="@{/projects}">作品</a></li>
+                <li><a th:href="@{/about}" class="active">關於</a></li>
+                <li><a th:href="@{/contact}">聯絡</a></li>
+                <li><a th:href="@{/admin}" class="admin-link">管理</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 關於內容 -->
+    <section class="about-section">
+        <div class="container">
+            <h1>關於我</h1>
+            
+            <div class="about-content">
+                <div class="about-intro">
+                    <h2>個人簡介</h2>
+                    <p>我是一名熱愛技術的 Java 工程師，專注於後端開發與全端應用程式設計。擁有豐富的 Spring Boot 開發經驗，致力於打造高效能、可維護的企業級應用系統。</p>
+                    <p>在軟體開發的旅程中，我不斷學習新技術，追求程式碼品質與系統架構的最佳實踐。除了後端開發，我也熱衷於探索前端技術、資料庫優化與雲端部署等領域。</p>
+                </div>
+                
+                <div class="about-skills">
+                    <h2>專業技能</h2>
+                    <div class="skills-list">
+                        <div class="skill-category">
+                            <h3>後端開發</h3>
+                            <ul>
+                                <li>Java 11/17</li>
+                                <li>Spring Boot / Spring MVC</li>
+                                <li>Spring Data JPA / Hibernate</li>
+                                <li>RESTful API 設計</li>
+                                <li>微服務架構</li>
+                            </ul>
+                        </div>
+                        <div class="skill-category">
+                            <h3>前端開發</h3>
+                            <ul>
+                                <li>HTML5 / CSS3</li>
+                                <li>JavaScript / ES6+</li>
+                                <li>Thymeleaf 模板引擎</li>
+                                <li>響應式網頁設計</li>
+                            </ul>
+                        </div>
+                        <div class="skill-category">
+                            <h3>資料庫</h3>
+                            <ul>
+                                <li>MySQL / PostgreSQL</li>
+                                <li>H2 Database</li>
+                                <li>SQL 查詢優化</li>
+                                <li>資料庫設計與建模</li>
+                            </ul>
+                        </div>
+                        <div class="skill-category">
+                            <h3>開發工具</h3>
+                            <ul>
+                                <li>Git / GitHub</li>
+                                <li>Maven / Gradle</li>
+                                <li>IntelliJ IDEA</li>
+                                <li>Docker</li>
+                                <li>Linux 系統管理</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="about-experience">
+                    <h2>工作經驗</h2>
+                    <div class="experience-item">
+                        <h3>Java 後端工程師</h3>
+                        <p class="experience-company">科技公司 | 2020 - 現在</p>
+                        <ul>
+                            <li>負責企業級應用系統的後端開發與維護</li>
+                            <li>使用 Spring Boot 開發 RESTful API 服務</li>
+                            <li>參與系統架構設計與資料庫優化</li>
+                            <li>協同團隊進行敏捷開發與持續整合</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="about-education">
+                    <h2>教育背景</h2>
+                    <div class="education-item">
+                        <h3>資訊工程學士</h3>
+                        <p class="education-school">某大學 | 2016 - 2020</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 頁尾 -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 我的作品集. All rights reserved.</p>
+            <p>使用 Spring Boot + Thymeleaf 建立</p>
+        </div>
+    </footer>
+
+    <script th:src="@{/js/main.js}"></script>
+</body>
+</html>

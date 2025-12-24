@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>留言管理 - 管理後台</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+    <!-- 導航列 -->
+    <nav class="navbar">
+        <div class="container">
+            <a th:href="@{/}" class="logo">我的作品集</a>
+            <ul class="nav-menu">
+                <li><a th:href="@{/}">返回前台</a></li>
+                <li><a th:href="@{/admin}">管理後台</a></li>
+                <li><a th:href="@{/admin/comments}" class="active">留言管理</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 留言管理內容 -->
+    <section class="admin-section">
+        <div class="container">
+            <h1>留言管理</h1>
+            
+            <!-- 待審核留言 -->
+            <div class="comment-section">
+                <h2>待審核留言 (<span th:text="${pendingComments != null ? pendingComments.size() : 0}">0</span>)</h2>
+                
+                <div th:if="${pendingComments != null and !pendingComments.isEmpty()}" class="admin-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>姓名</th>
+                                <th>Email</th>
+                                <th>內容</th>
+                                <th>專案</th>
+                                <th>時間</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="comment : ${pendingComments}">
+                                <td th:text="${comment.id}">1</td>
+                                <td th:text="${comment.name}">姓名</td>
+                                <td th:text="${comment.email}">email@example.com</td>
+                                <td th:text="${#strings.abbreviate(comment.content, 50)}">留言內容...</td>
+                                <td>
+                                    <span th:if="${comment.project != null}" th:text="${comment.project.title}">專案名稱</span>
+                                    <span th:unless="${comment.project != null}">一般留言</span>
+                                </td>
+                                <td th:text="${#temporals.format(comment.createdAt, 'yyyy-MM-dd HH:mm')}">日期時間</td>
+                                <td class="action-buttons">
+                                    <form th:action="@{/admin/comments/approve/{id}(id=${comment.id})}" method="post" style="display: inline;">
+                                        <button type="submit" class="btn btn-small btn-success">審核通過</button>
+                                    </form>
+                                    <form th:action="@{/admin/comments/delete/{id}(id=${comment.id})}" method="post" style="display: inline;">
+                                        <button type="submit" class="btn btn-small btn-danger" onclick="return confirm('確定要刪除此留言嗎？')">刪除</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div th:if="${pendingComments == null or pendingComments.isEmpty()}" class="empty-state">
+                    <p>目前沒有待審核的留言。</p>
+                </div>
+            </div>
+            
+            <!-- 已審核留言 -->
+            <div class="comment-section">
+                <h2>已審核留言 (<span th:text="${approvedComments != null ? approvedComments.size() : 0}">0</span>)</h2>
+                
+                <div th:if="${approvedComments != null and !approvedComments.isEmpty()}" class="admin-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>姓名</th>
+                                <th>Email</th>
+                                <th>內容</th>
+                                <th>專案</th>
+                                <th>時間</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="comment : ${approvedComments}">
+                                <td th:text="${comment.id}">1</td>
+                                <td th:text="${comment.name}">姓名</td>
+                                <td th:text="${comment.email}">email@example.com</td>
+                                <td th:text="${#strings.abbreviate(comment.content, 50)}">留言內容...</td>
+                                <td>
+                                    <span th:if="${comment.project != null}" th:text="${comment.project.title}">專案名稱</span>
+                                    <span th:unless="${comment.project != null}">一般留言</span>
+                                </td>
+                                <td th:text="${#temporals.format(comment.createdAt, 'yyyy-MM-dd HH:mm')}">日期時間</td>
+                                <td class="action-buttons">
+                                    <form th:action="@{/admin/comments/delete/{id}(id=${comment.id})}" method="post" style="display: inline;">
+                                        <button type="submit" class="btn btn-small btn-danger" onclick="return confirm('確定要刪除此留言嗎？')">刪除</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div th:if="${approvedComments == null or approvedComments.isEmpty()}" class="empty-state">
+                    <p>目前沒有已審核的留言。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 頁尾 -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 我的作品集. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script th:src="@{/js/main.js}"></script>
+</body>
+</html>
